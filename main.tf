@@ -11,5 +11,14 @@ resource "aws_chatbot_slack_channel_configuration" "chatbot_slack_channel_config
   sns_topic_arns              = each.value.sns_topic_arns
   tags                        = each.value.tags
   user_authorization_required = each.value.user_authorization_required
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 

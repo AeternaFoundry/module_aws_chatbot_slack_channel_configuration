@@ -13,6 +13,10 @@ Optional:
     - sns_topic_arns
     - tags
     - user_authorization_required
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -26,6 +30,11 @@ EOT
     sns_topic_arns              = optional(set(string))
     tags                        = optional(map(string))
     user_authorization_required = optional(bool)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
   }))
 }
 
